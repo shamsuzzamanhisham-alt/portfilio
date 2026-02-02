@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Hisham</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        accent: '#3b82f6',
+                        darkCard: '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/css">
+        html { scroll-behavior: smooth; }
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('images/bg.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            font-family: 'Inter', sans-serif;
+            cursor: default;
+            overflow-x: hidden;
+        }
+
+        /* Three.js Canvas Container */
+        #three-canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Behind content */
+            pointer-events: none; /* Let clicks pass through to buttons */
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 5px; }
+
+        .reveal {
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+            will-change: transform, opacity;
+        }
+        .from-left { transform: translateX(-100px); }
+        .from-right { transform: translateX(100px); }
+        .from-bottom { transform: translateY(100px); }
+
+        @media (max-width: 768px) {
+            .from-left, .from-right { transform: translateY(50px); }
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <div id="three-canvas-container"></div>
+
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-[1000] flex justify-between items-center px-[5%] py-4 transition-all duration-500 bg-transparent text-white">
+        <div id="logo" class="text-2xl font-bold">
+                <a href="index.html" class="hover:text-accent transition-colors">
+            PORTFOLIO<b class="text-accent">.</b>
+            </a>
+        </div>
+   
+        <ul class="hidden md:flex items-center gap-8 list-none">
+            <li><a href="index.html" class="nav-link hover:text-accent transition-all">Home</a></li>
+            <li><a href="projects.html" class="nav-link hover:text-accent transition-all text-accent">Work</a></li>
+            <li><a href="#contact" class="nav-link hover:text-accent transition-all">Contact</a></li>
+        </ul>
+    
+        <button id="menu-btn" class="md:hidden text-2xl focus:outline-none" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+
+    <header class="pt-[150px] pb-8 text-center relative z-10">
+        <h1 class="text-6xl font-bold mb-4">My <span class="text-accent">Projects</span></h1>
+        <p class="text-gray-400 text-xl">A collection of my recent work and experiments.</p>
+    </header>
+
+    <section id="projects" class="py-24 px-[5%] md:px-[10%] relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-wrap justify-center gap-4 mb-12 reveal from-bottom delay-200">
+                <button class="filter-btn px-6 py-2 rounded-full bg-accent text-white font-medium transition-all shadow-lg shadow-blue-500/30" data-filter="all">All</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-slate-800 text-gray-400 hover:bg-slate-700 hover:text-white transition-all" data-filter="web">Web</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-slate-800 text-gray-400 hover:bg-slate-700 hover:text-white transition-all" data-filter="mobile">Mobile</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-slate-800 text-gray-400 hover:bg-slate-700 hover:text-white transition-all" data-filter="design">Design</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative">
+                <div class="project-card group relative aspect-video rounded-3xl overflow-hidden shadow-2xl reveal from-left" data-category="web">
+                    <img src="images/project1.jpg" alt="Project 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:blur-[2px]">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent opacity-60 group-hover:opacity-95 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-8">
+                        <span class="text-accent text-xs font-bold tracking-widest uppercase mb-2 block">Full Stack</span>
+                        <h3 class="text-3xl font-bold text-white mb-2">E-Commerce Platform</h3>
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-2">Built with React, Node.js and Tailwind CSS.</p>
+                        <div class="flex items-center gap-4 opacity-0 transform translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+                            <a href="#" class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-accent transition-all"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://fooddelivary-forntend.onrender.com" class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-accent transition-all"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card group relative aspect-video rounded-3xl overflow-hidden shadow-2xl reveal from-right" data-category="mobile">
+                    <img src="images/project2.jpg" alt="Project 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:blur-[2px]">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent opacity-60 group-hover:opacity-95 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-8">
+                        <span class="text-accent text-xs font-bold tracking-widest uppercase mb-2 block">Mobile App</span>
+                        <h3 class="text-3xl font-bold text-white mb-2">Fitness Tracker</h3>
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-2">Cross-platform mobile application using Flutter.</p>
+                        <div class="flex items-center gap-4 opacity-0 transform translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+                            <a href="#" class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-accent transition-all"><i class="fa-brands fa-github"></i></a>
+                            <a href="#" class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-accent transition-all"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-slate-900/50 backdrop-blur-md mt-12 py-12 relative z-10">
+        <div class="footer-container flex flex-col md:flex-row justify-between px-[5%] gap-8">
+            <div class="footer-column max-w-sm">
+                <div class="logo text-2xl font-bold mb-4">PORTFOLIO<b class="text-accent">.</b></div>
+                <p class="text-gray-400">Building digital experiences that blend logic with creativity.</p>
+            </div>
+            <div class="footer-column text-center text-gray-500 border-t border-gray-800 pt-8 w-full">
+                <p class="copyright">&copy; <span id="year"></span> Hisham. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const container = document.getElementById('three-canvas-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        container.appendChild(renderer.domElement);
+
+        // Create Particles
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 1200;
+        const posArray = new Float32Array(particlesCount * 5);
+
+        for(let i=0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.6) * 10;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.03,
+            color: '#3b82f6', 
+            transparent: true,
+            opacity: 0.7,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        camera.position.z = 3;
+
+        // Mouse Interaction
+        let mouseX = 0;
+        let mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            particlesMesh.rotation.y += 0.001;
+            particlesMesh.rotation.x += 0.0005;
+
+            if (mouseX > 0) {
+                particlesMesh.rotation.x += (mouseY * 0.00001);
+                particlesMesh.rotation.y += (mouseX * 0.00001);
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-accent', 'text-white', 'shadow-lg', 'shadow-blue-500/30');
+                        b.classList.add('bg-slate-800', 'text-gray-400');
+                    });
+                    btn.classList.remove('bg-slate-800', 'text-gray-400');
+                    btn.classList.add('bg-accent', 'text-white', 'shadow-lg', 'shadow-blue-500/30');
+
+                    const filterValue = btn.getAttribute('data-filter');
+                    projectCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filterValue === 'all' || category === filterValue) {
+                            card.style.display = 'block';
+                            card.classList.remove('reveal', 'active'); 
+                            void card.offsetWidth; 
+                            card.classList.add('reveal', 'active'); 
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Trigger initial reveal
+            setTimeout(() => {
+                projectCards.forEach(c => c.classList.add('active'));
+                document.querySelectorAll('.reveal').forEach(r => r.classList.add('active'));
+            }, 100);
+        });
+    </script>
+</body>
+</html>

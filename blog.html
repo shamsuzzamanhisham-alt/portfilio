@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+    tailwind.config = {
+        darkMode: 'class', // Add this line
+      theme: {
+        extend: {
+          colors: {
+            accent: '#3b82f6',
+            darkCard: '#1e293b',
+          }
+        }
+      }
+    }
+</script>
+<style type="text/css">
+    /* These specific effects are easier to keep in a small style tag */
+    html { scroll-behavior: smooth; }
+    body {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/bg.jpg');
+        background-attachment: fixed;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 5px; }
+</style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Hisham - Web Designer & Developer Portfolio. Specialized in blending logic with creativity.">
+    <meta property="og:title" content="Hisham | Portfolio">
+    <meta property="og:description" content="Check out my latest projects and blog posts.">
+    <meta property="og:image" content="images/n.jpg"> <link rel="icon" type="image/png" href="images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Hisham</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-[1000] flex justify-between items-center px-[5%] py-4 transition-all duration-500 bg-transparent text-white">
+        <div id="logo" class="text-2xl font-bold">
+            PORTFOLIO<b class="text-accent">.</b>
+        </div>
+    
+        <ul class="hidden md:flex items-center gap-8 list-none">
+            <li><a href="index.html" class="nav-link hover:text-accent transition-all">Home</a></li>
+            <li><a href="projects.html" class="nav-link hover:text-accent transition-all">Work</a></li>
+            <li><a href="blog.html" class="nav-link hover:text-accent transition-all">Blog</a></li>
+            <li><a href="#contact" class="nav-link hover:text-accent transition-all">Contact</a></li>
+        </ul>
+    
+        <button id="menu-btn" class="md:hidden text-2xl focus:outline-none" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    
+        <div id="mobile-menu" class="fixed top-0 right-0 h-screen w-[70%] bg-slate-900/95 backdrop-blur-xl translate-x-full transition-transform duration-500 flex flex-col items-center justify-center gap-8 z-[1001] md:hidden">
+            <button id="close-menu" class="absolute top-6 right-6 text-3xl">&times;</button>
+            <a href="index.html" class="text-2xl font-bold">Home</a>
+            <a href="projects.html" class="text-2xl font-bold">Work</a>
+            <a href="blog.html" class="text-2xl font-bold">Blog</a>
+            <a href="#contact" class="text-2xl font-bold">Contact</a>
+        </div>
+    </nav>s
+    <section id="blog-header" style="padding-top: 150px; text-align: center;">
+        <h1>My <span class="highlight">Writing</span></h1>
+        <p>Thoughts on design, code, and learning.</p>
+    </section>
+
+    <section id="blog-posts" class="section">
+        <div id="blog-container" class="blog-grid">
+            </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-column">
+                <div class="logo">PORTFOLIO<b>.</b></div>
+                <p>Building digital experiences that blend logic with creativity. Available for freelance projects and full-time roles.</p>
+            </div>
+    
+            <div class="footer-column">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="projects.html">My Projects</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+            
+                </ul>
+            </div>
+    
+            <div class="footer-column">
+                <h3>Get In Touch</h3>
+                <p>Email: <a href="/cdn-cgi/l/email-protection#592a3138342a2c23233834383731302a313834193e34383035773a3634" class="footer-email"><span class="__cf_email__" data-cfemail="6c1f040d011f1916160d010d0204051f040d012c0b010d0500420f0301">[email&#160;protected]</span></a></p>
+                <div class="footer-socials flex justify-center items-center gap-4 mt-6">
+                    <a href="https://www.linkedin.com/in/shaikh-hisham2023260179" 
+                       target="_blank" rel="noopener noreferrer" 
+                       class="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center hover:bg-[#0077b5] hover:border-[#0077b5] hover:-translate-y-1 transition-all"
+                       aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in text-white"></i>
+                    </a>
+                    
+                    <a href="https://github.com/hisham2028" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center hover:bg-[#333] hover:border-[#333] hover:-translate-y-1 transition-all"
+                       aria-label="GitHub">
+                        <i class="fa-brands fa-github text-white"></i>
+                    </a>
+                    
+                    <a href="https://twitter.com/yourhandle" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center hover:bg-black hover:border-white/40 hover:-translate-y-1 transition-all"
+                       aria-label="Twitter">
+                        <i class="fa-brands fa-x-twitter text-white"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="copyright">

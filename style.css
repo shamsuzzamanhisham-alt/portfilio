@@ -1,0 +1,696 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #1a1a1a;
+    --accent-color: #3b82f6;
+    --secondary-text: #666;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), 
+                      url('images/bg.jpg');
+    background-attachment: fixed;
+    background-size: cover;
+    color: var(--text-main);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+/* Navigation */
+/* Navigation - Default and Scrolled */
+/* --- CLEAN CROSS-PLATFORM NAV --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: all 0.4s ease;
+    /* Safari support for blur */
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+/* Scrolled state (Triggered by JS) */
+nav.scrolled {
+    padding: 1rem 5%;
+    background: rgba(255, 255, 255, 0.95); /* White background on scroll */
+    color: #0f172a; /* Dark text on scroll */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Remove !important to allow the .scrolled class to work */
+.nav-link, #logo {
+    color: inherit; 
+    text-decoration: none;
+}
+
+/* Mobile Menu Animations */
+#mobile-menu.active {
+    transform: translateX(0);
+}
+
+/* Prevent body scroll when menu is open */
+body.menu-open {
+    overflow: hidden;
+}
+
+
+/* Hero Section */
+/* Updated Hero Section */
+#hero {
+    padding-top: 120px; /* Adjust this value until the gap looks right to you */
+    margin-top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    padding: 0 5%;
+    background: transparent; /* Ensure this is transparent */
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden; /* Prevents horizontal scrolling gaps */
+}
+/* 2. Add the Container Style */
+.hero-container {
+    display: flex;         /* This puts text and image side-by-side */
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    gap: 40px;            /* Space between text and image */
+}
+.hero-text {
+    flex: 1;              /* Takes up 50% of the width */
+    text-align: left;
+}
+
+.hero-image {
+    flex: 1;              /* Takes up the other 50% */
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 400px;     /* Adjust this to change your photo size */
+    border-radius: 20px;  /* Optional: rounds the corners of your photo */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+h1 { font-size: 4rem; margin-bottom: 1rem; }
+.highlight { color: var(--accent-color); }
+p { font-size: 1.2rem; color: var(--secondary-text); margin-bottom: 2rem; }
+
+.btn {
+    padding: 1rem 2rem;
+    background: var(--text-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s ease;
+}
+.btn:hover { background: var(--accent-color); transform: translateY(-3px); }
+
+/* Projects Grid */
+#projects { padding: 100px 10%; background: #f9f9f9; }
+h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; }
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+/* Section remains transparent to show the body background */
+#projects { 
+    padding: 100px 10%; 
+    background: transparent; 
+}
+
+/* Project cards are now solid and opaque */
+.project-card {
+    background: #1e293b;
+    padding: 1.5rem;
+    border-radius: 12px;
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border: 1px solid #334155;
+    transition: transform 0.3s ease;
+    /* FIX: Ensure text inside aligns well */
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.4rem;
+}
+
+.project-card p {
+    /* FIX: Specifically ensure project descriptions are readable */
+    color: #94a3b8; 
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+/* FIX: Make the project buttons stand out */
+.project-btn {
+    background: var(--accent-color) !important;
+    color: white !important;
+    text-align: center;
+    font-weight: 600;
+    margin-top: auto; /* Pushes button to the bottom if text is short */
+}
+
+.project-btn:hover {
+    background: #2563eb !important; /* Slightly darker blue on hover */
+    transform: translateY(-2px);
+}
+/* Footer */
+footer {
+    text-align: center;
+    padding: 100px 10% 50px;
+}
+
+.social-links { margin: 2rem 0; }
+.social-links a {
+    margin: 0 1rem;
+    text-decoration: none;
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+.copyright { font-size: 0.8rem; margin-top: 2rem; }
+
+#rotate {
+    color: var(--accent-color);
+    font-weight: 700;
+    transition: all 0.5s ease;
+}
+
+/* The blinking cursor effect */
+.cursor {
+    font-weight: 300;
+    color: var(--accent-color);
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Blog Section Styles */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.5rem;
+    padding: 50px 10%;
+}
+
+.blog-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    transition: 0.3s ease;
+}
+
+.blog-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+}
+
+.blog-date {
+    font-size: 0.8rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.blog-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* Blog Post Layout */
+.post-container {
+    max-width: 800px;
+    margin: 150px auto 100px; /* Space for the fixed navbar */
+    padding: 0 5%;
+    line-height: 1.8;
+}
+
+.post-header {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.post-header h1 {
+    font-size: 3rem;
+    margin-top: 1rem;
+}
+
+.post-content p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    color: #e0e0e0; /* Slightly off-white for longer reading comfort */
+}
+
+/* Back button adjustment */
+.post-content .btn {
+    background: var(--accent-color);
+}
+
+/* Professional Footer Styles */
+footer {
+    background: rgba(0, 0, 0, 0.3); /* Subtle contrast from the body */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 80px 10% 30px;
+    margin-top: 100px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.footer-column h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: #fff;
+    position: relative;
+}
+
+/* Accent line under headings */
+.footer-column h3::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 2px;
+    background: var(--accent-color);
+    margin-top: 8px;
+}
+
+.footer-column p {
+    font-size: 0.95rem;
+    color: var(--secondary-text);
+    line-height: 1.8;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-column ul a {
+    text-decoration: none;
+    color: var(--secondary-text);
+    transition: 0.3s;
+}
+
+.footer-column ul a:hover {
+    color: var(--accent-color);
+    padding-left: 5px;
+}
+
+.footer-email {
+    color: var(--accent-color) !important;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* Social Icons Styling */
+.footer-socials {
+    display: flex;
+    gap: 15px;
+    margin-top: 1rem;
+}
+
+.footer-socials a {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.footer-socials a:hover {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-bottom .copyright {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Reveal Animation Styles */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Custom Scrollbar for Chrome, Safari, and Edge */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a; /* Matches your dark theme */
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #2563eb; /* Slightly darker blue on hover */
+}
+.btn-outline {
+    padding: 0.8rem 2rem;
+    border: 2px solid var(--accent-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: 0.3s;
+    margin-left: 1rem;
+}
+
+.btn-outline:hover {
+    background: var(--accent-color);
+    color: white;
+}
+/* Ensure the text color change is as smooth as the background change */
+.nav-link, #logo {
+    transition: color 0.5s ease, transform 0.3s ease;
+}
+
+/* Optional: Subtle line under the nav when scrolled */
+nav.bg-white\/95 {
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+nav.scrolled {
+    /* Apple-style translucent background */
+    background: rgba(255, 255, 255, 0.7) !important; 
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%); /* Safari support */
+    
+    padding: 0.8rem 5%; /* Make it slimmer when scrolling */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* --- UPDATED REVEAL SYSTEM --- */
+
+/* --- ENHANCED FLY-IN ANIMATIONS --- */
+
+/* Base class for all elements that should reveal on scroll */
+/* --- ENHANCED FLY-IN WITH STAGGERED DELAYS --- */
+
+.reveal {
+    opacity: 0;
+    /* Increased to 1.2s for a more dramatic, visible glide */
+    /* added a cubic-bezier for a "smooth start, slow finish" feel */
+    transition: all 1.2s cubic-bezier(0.21, 0.45, 0.32, 0.9); 
+}
+
+/* Direction Modifiers */
+.from-left { transform: translateX(-120px); }
+.from-right { transform: translateX(120px); }
+.from-bottom { transform: translateY(120px); }
+
+/* Delay Utilities: These create the "one-by-one" entry effect */
+.delay-200 { transition-delay: 200ms; }
+.delay-400 { transition-delay: 400ms; }
+.delay-600 { transition-delay: 600ms; }
+
+.reveal.active {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+/* Mobile Fix: On small screens, side-fly animations can cause horizontal gaps.
+   This makes all cards fly up from the bottom on phones. */
+@media (max-width: 768px) {
+    .from-left, .from-right {
+        transform: translateY(50px);
+    }
+}
+.skill-card {
+    transition: transform 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateX(10px);
+}
+
+/* Glow effect for progress bars on hover */
+.skill-card:hover .skill-progress {
+    filter: brightness(1.2);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+}
+
+/* Hide initial state for reveal animations */
+.reveal {
+    opacity: 0;
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0) !important;
+}
+/* Timeline connector dot animation */
+.relative.pl-8::before {
+    content: '';
+    position: absolute;
+    left: -2px;
+    top: 16px;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    z-index: -1;
+}
+
+/* Remove gradient line from last item */
+.relative.pl-8:last-child::before {
+    display: none;
+}
+
+/* Hover glow for the info cards */
+.bg-slate-800\/40:hover {
+    background-color: rgba(59, 130, 246, 0.05);
+    box-shadow: 0 10px 30px -15px rgba(59, 130, 246, 0.3);
+}
+/* =========================================
+   PROJECT REVEAL ANIMATIONS
+   ========================================= */
+
+/* 1. Base State (Hidden) */
+.reveal {
+    opacity: 0;
+    transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+    will-change: transform, opacity;
+}
+
+/* 2. Directional Starting Points */
+.from-left { 
+    transform: translateX(-100px); 
+}
+.from-right { 
+    transform: translateX(100px); 
+}
+.from-bottom { 
+    transform: translateY(100px); 
+}
+
+/* 3. Mobile Adjustment: Fly up from bottom on small screens */
+@media (max-width: 768px) {
+    .from-left, .from-right {
+        transform: translateY(50px);
+    }
+}
+
+/* 4. Active State (Visible) - Triggered by script.js */
+.reveal.active {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+/* -------------------------------
+   Reveal Animation
+--------------------------------*/
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------------------------------
+   Skill Card Styling
+--------------------------------*/
+.skill-card {
+  padding: 0.25rem 0;
+}
+
+.skill-card:hover .skill-progress {
+  filter: brightness(1.1);
+}
+
+/* -------------------------------
+   Skill Progress Bar Animation
+--------------------------------*/
+.skill-progress {
+  width: 0;
+}
+
+/* Trigger width animation via JS */
+.skill-progress.animate {
+  width: var(--target-width);
+}
+
+/* Optional glow pulse effect */
+.skill-progress {
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+}
+
+/* -------------------------------
+   Accent Color Fallback
+--------------------------------*/
+.text-accent {
+  color: #3b82f6;
+}
+
+.bg-accent {
+  background-color: #3b82f6;
+}
+
+.border-accent {
+  border-color: #3b82f6;
+}
+
+/* -------------------------------
+   Smooth Hover Effects
+--------------------------------*/
+.skill-card span {
+  transition: color 0.3s ease;
+}
+
+/* -------------------------------
+   Scrollbar (optional)
+--------------------------------*/
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3b82f6;
+  border-radius: 10px;
+}
+.skill-progress {
+  width: 0;
+  transition: width 1s ease-out;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.from-left { transform: translateX(-40px); }
+.reveal.from-right { transform: translateX(40px); }
+.reveal.from-bottom { transform: translateY(40px); }
+
+.reveal.active {
+  opacity: 1;
+  transform: translate(0);
+}
+
+body {
+    /* Keep the dark tint but make it transparent enough to see the 3D scene */
+    background: #020617; 
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+#bg-canvas {
+    pointer-events: none; /* Allows users to click buttons 'through' the background */
+}
+
+:root {
+    --bg-overlay: rgba(255, 255, 255, 0.9); /* Light Mode Overlay */
+    --text-main: #1e293b;
+}
+
+.dark {
+    --bg-overlay: rgba(15, 23, 42, 0.85); /* Dark Mode Overlay */
+    --text-main: #ffffff;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    /* This uses the variable to change the darkness of the background image */
+    background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), 
+                      url('images/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}

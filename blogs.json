@@ -1,0 +1,14 @@
+[
+    {
+        "title": "Why I Started Web Design",
+        "date": "Jan 9, 2026",
+        "summary": "Exploring the journey of blending logic with visual creativity...",
+        "content": "<p>This is where your full article text goes. By using Tailwind's text-gray-300, we ensure readability.</p><p>Professional typography relies on <strong>visual hierarchy</strong>.</p>"
+    },
+    {
+        "title": "Building with Tailwind CSS",
+        "date": "Jan 12, 2026",
+        "summary": "How utility-first CSS changed my workflow forever.",
+        "content": "<p>Tailwind CSS is a game changer. Instead of writing separate CSS files, you use utility classes.</p><ul><li>Faster development</li><li>No naming conflicts</li><li>Easily responsive</li></ul>"
+    }
+]

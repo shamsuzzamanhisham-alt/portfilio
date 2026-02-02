@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hisham | Portfolio</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        accent: '#3b82f6',
+                        accentDark: '#2563eb',
+                        darkCard: '#1e293b',
+                    },
+                    keyframes: {
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        'glow': {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.5' }
+                        },
+                        'slide-in-left': {
+                            '0%': { opacity: '0', transform: 'translateX(-100px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' }
+                        },
+                        'slide-in-right': {
+                            '0%': { opacity: '0', transform: 'translateX(100px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' }
+                        },
+                        'fade-in': {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite',
+                        'slide-in-left': 'slide-in-left 0.8s ease-out',
+                        'slide-in-right': 'slide-in-right 0.8s ease-out',
+                        'fade-in': 'fade-in 0.6s ease-out'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e27;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0e27; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #3b82f6, #8b5cf6); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #2563eb, #7c3aed); }
+        
+        /* 3D Canvas Background */
+        #three-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* Animated Gradient Background */
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0a0e27 100%);
+            animation: gradient-shift 15s ease infinite;
+            background-size: 200% 200%;
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Glass Morphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Glow Effects */
+        .glow-blue {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        
+        .glow-purple {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+        }
+        
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Particle Container */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(59, 130, 246, 0.6);
+            border-radius: 50%;
+            animation: float-particle 20s infinite;
+        }
+        
+        @keyframes float-particle {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+        
+        /* Delay classes for staggered animations */
+        .delay-100 { animation-delay: 0.1s; transition-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; transition-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; transition-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; transition-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; transition-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; transition-delay: 0.6s; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Animated Background -->
+    <div class="gradient-bg"></div>
+    
+    <!-- Three.js 3D Canvas -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">
+                <span class="text-white">HISHAM</span>
+            </a>
+            
+            <ul class="hidden md:flex items-center gap-8">
+                <li><a href="#home" class="hover:text-accent transition-colors">Home</a></li>
+                <li><a href="#about" class="hover:text-accent transition-colors">About</a></li>
+                <li><a href="#skills" class="hover:text-accent transition-colors">Skills</a></li>
+                <li><a href="projects.html" class="hover:text-accent transition-colors">Projects</a></li>
+                <li><a href="#contact" class="px-6 py-2 bg-accent hover:bg-accentDark rounded-full transition-all transform hover:scale-105">Contact</a></li>
+            </ul>
+            
+            <button id="menu-btn" class="md:hidden text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed top-0 right-0 w-72 h-screen glass transform translate-x-full transition-transform duration-300 z-40 md:hidden">
+        <button id="close-menu" class="absolute top-6 right-6 text-3xl">&times;</button>
+        <div class="flex flex-col items-center justify-center h-full gap-8 text-xl">
+            <a href="#home" class="hover:text-accent transition-colors">Home</a>
+            <a href="#about" class="hover:text-accent transition-colors">About</a>
+            <a href="#skills" class="hover:text-accent transition-colors">Skills</a>
+            <a href="projects.html" class="hover:text-accent transition-colors">Projects</a>
+            <a href="#contact" class="px-6 py-2 bg-accent hover:bg-accentDark rounded-full">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="space-y-8 reveal">
+                    <div class="space-y-4">
+                        <p class="text-accent font-semibold text-lg animate-fade-in">Hello, I'm</p>
+                        <h1 class="text-6xl md:text-7xl lg:text-8xl font-black animate-slide-in-left">
+                            HISHAM
+                        </h1>
+                        <div class="flex items-center gap-3 animate-slide-in-left delay-100">
+                            
+                            <p class="text-2xl md:text-3xl text-gray-300">Full Stack Developer</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-lg text-gray-400 leading-relaxed max-w-lg animate-fade-in delay-200">
+                        I craft digital experiences that blend cutting-edge technology with creative design. 
+                        Specializing in building responsive web applications that make an impact.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 animate-fade-in delay-300">
+                        <a href="projects.html" class="group px-8 py-4 bg-accent hover:bg-accentDark rounded-full font-semibold transition-all transform hover:scale-105 hover:shadow-2xl">
+                            <span class="flex items-center gap-2">
+                                View My Work
+                                <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                            </span>
+                        </a>
+                        <a href="#contact" class="px-8 py-4 glass hover:bg-white/10 rounded-full font-semibold transition-all transform hover:scale-105">
+                            Get In Touch
+                        </a>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="flex gap-4 animate-fade-in delay-400">
+                        <a href="https://github.com/hisham2028" target="_blank" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-accent hover:scale-110 transition-all">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/shaikh-hisham2023260179" target="_blank" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-accent hover:scale-110 transition-all">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="https://twitter.com/yourhandle" target="_blank" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-accent hover:scale-110 transition-all">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 3D Image -->
+                <div class="relative flex items-center justify-center animate-float">
+                    <div class="absolute inset-0 bg-gradient-to-r from-accent to-purple-600 rounded-full blur-3xl opacity-30 animate-glow"></div>
+                    <div class="relative w-80 h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-4 border-accent/50 shadow-2xl transform hover:scale-105 transition-transform duration-500">
+                        <img src="images/n.jpg" alt="Hisham" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-accent"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Info Cards -->
+                <div class="space-y-6 reveal">
+                    <div class="glass p-8 rounded-2xl hover:bg-white/10 transition-all transform hover:scale-105">
+                        <div class="flex items-start gap-6">
+                            <div class="w-16 h-16 bg-accent/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-2xl text-accent"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-accent font-bold uppercase tracking-wider mb-1">Email</p>
+                                <a href="mailto:shamsuzzamanhisham@gmail.com" class="text-lg hover:text-accent transition-colors break-all">
+                                    shamsuzzamanhisham@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass p-8 rounded-2xl hover:bg-white/10 transition-all transform hover:scale-105">
+                        <div class="flex items-start gap-6">
+                            <div class="w-16 h-16 bg-purple-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-2xl text-purple-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-purple-400 font-bold uppercase tracking-wider mb-1">Phone</p>
+                                <a href="tel:+8801303605857" class="text-lg hover:text-purple-400 transition-colors">
+                                    +880 1303-605857
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass p-8 rounded-2xl hover:bg-white/10 transition-all transform hover:scale-105">
+                        <div class="flex items-start gap-6">
+                            <div class="w-16 h-16 bg-green-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-2xl text-green-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-green-400 font-bold uppercase tracking-wider mb-1">Location</p>
+                                <p class="text-lg">Comilla, Bangladesh</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- About Text -->
+                <div class="space-y-6 reveal delay-200">
+                    <div>
+                        <h2 class="text-5xl font-black mb-4">
+                            About <span class="text-accent">Me</span>
+                        </h2>
+                        <div class="h-1 w-24 bg-gradient-to-r from-accent to-purple-600 mb-8"></div>
+                    </div>
+                    
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        I'm a passionate <span class="text-accent font-semibold">Full Stack Developer</span> dedicated to creating 
+                        high-quality web applications that solve real-world problems. With a keen eye for design and a 
+                        deep understanding of modern web technologies, I bring ideas to life through clean, efficient code.
+                    </p>
+                    
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        Beyond coding, I'm a continuous learner who enjoys exploring new technologies, contributing to 
+                        open-source projects, and solving complex architectural challenges. I believe in writing code 
+                        that's not just functional, but elegant and maintainable.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 pt-6">
+                        <div class="glass p-6 rounded-xl text-center hover:bg-accent/10 transition-all">
+                            <div class="text-4xl font-black text-accent mb-2">5+</div>
+                            <div class="text-sm text-gray-400 uppercase tracking-wider">Projects</div>
+                        </div>
+                        <div class="glass p-6 rounded-xl text-center hover:bg-accent/10 transition-all">
+                            <div class="text-4xl font-black text-accent mb-2">3+</div>
+                            <div class="text-sm text-gray-400 uppercase tracking-wider">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-32 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-5xl font-black mb-4">
+                    My <span class="text-accent">Skills</span>
+                </h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-accent to-purple-600 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                    Technologies and tools I work with to bring ideas to life
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Frontend Skills -->
+                <div class="space-y-8 reveal delay-100">
+                    <h3 class="text-3xl font-bold flex items-center gap-3">
+                        <div class="w-2 h-8 bg-accent rounded-full"></div>
+                        Frontend Development
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="group">
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold group-hover:text-accent transition-colors">HTML5 & CSS3</span>
+                                <span class="text-accent font-mono">95%</span>
+                            </div>
+                            <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-accent to-purple-600 rounded-full w-0 transition-all duration-1000 ease-out" data-width="95%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="group">
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold group-hover:text-accent transition-colors">JavaScript (ES6+)</span>
+                                <span class="text-accent font-mono">90%</span>
+                            </div>
+                            <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-accent to-purple-600 rounded-full w-0 transition-all duration-1000 ease-out" data-width="90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="group">
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold group-hover:text-accent transition-colors">React.js</span>
+                                <span class="text-accent font-mono">85%</span>
+                            </div>
+                            <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-accent to-purple-600 rounded-full w-0 transition-all duration-1000 ease-out" data-width="85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="group">
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold group-hover:text-accent transition-colors">Tailwind CSS</span>
+                                <span class="text-accent font-mono">92%</span>
+                            </div>
+                            <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-accent to-purple-600 rounded-full w-0 transition-all duration-1000 ease-out" data-width="92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Backend Skills -->
+                <div class="space-y-8 reveal delay-200">
+                    <h3 class="text-3xl font-bold flex items-center gap-3">
+                        <div class="w-2 h-8 bg-purple-600 rounded-full"></div>
+                        Backend & Tools
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="group">
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold group-hover:text-accent transition-colors">Node.js & Express</span>
+                                <span class="text-accent font-mono">80%</span>
+                            </div>
+                            <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-purple-600 to-pink-600 rounded-full w-0 transition-all duration-1000 ease-out" data-width="80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="group">
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold group-hover:text-accent transition-colors">MongoDB</span>
+                                <span class="text-accent font-mono">75%</span>
+                            </div>
+                            <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-purple-600 to-pink-600 rounded-full w-0 transition-all duration-1000 ease-out" data-width="75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="group">
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold group-hover:text-accent transition-colors">UI/UX Design (Figma)</span>
+                                <span class="text-accent font-mono">88%</span>
+                            </div>
+                            <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-purple-600 to-pink-600 rounded-full w-0 transition-all duration-1000 ease-out" data-width="88%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="group">
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold group-hover:text-accent transition-colors">Git & GitHub</span>
+                                <span class="text-accent font-mono">90%</span>
+                            </div>
+                            <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-purple-600 to-pink-600 rounded-full w-0 transition-all duration-1000 ease-out" data-width="90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Skills Tags -->
+            <div class="mt-16 reveal delay-300">
+                <p class="text-center text-sm text-gray-400 uppercase tracking-widest mb-6">Also Experienced In</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="px-6 py-3 glass rounded-full hover:bg-accent/20 hover:scale-105 transition-all cursor-default">Python</span>
+                    <span class="px-6 py-3 glass rounded-full hover:bg-accent/20 hover:scale-105 transition-all cursor-default">Three.js</span>
+                    <span class="px-6 py-3 glass rounded-full hover:bg-accent/20 hover:scale-105 transition-all cursor-default">REST APIs</span>
+                    <span class="px-6 py-3 glass rounded-full hover:bg-accent/20 hover:scale-105 transition-all cursor-default">Responsive Design</span>
+                    <span class="px-6 py-3 glass rounded-full hover:bg-accent/20 hover:scale-105 transition-all cursor-default">Firebase</span>
+                    <span class="px-6 py-3 glass rounded-full hover:bg-accent/20 hover:scale-105 transition-all cursor-default">VS Code</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-5xl font-black mb-4">
+                    Get In <span class="text-accent">Touch</span>
+                </h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-accent to-purple-600 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-400">
+                    Have a project in mind? Let's work together to create something amazing!
+                </p>
+            </div>
+            
+            <form action="https://formspree.io/f/xgoowygl" method="POST" class="glass p-8 md:p-12 rounded-3xl space-y-6 reveal delay-200">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-gray-300">Full Name</label>
+                        <input type="text" name="name" required 
+                            class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-gray-300">Email Address</label>
+                        <input type="email" name="email" required 
+                            class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-300">Subject</label>
+                    <input type="text" name="subject" required 
+                        class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-300">Message</label>
+                    <textarea name="message" rows="6" required 
+                        class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all resize-none"></textarea>
+                </div>
+                
+                <button type="submit" 
+                    class="w-full py-4 bg-gradient-to-r from-accent to-purple-600 hover:from-accentDark hover:to-purple-700 rounded-xl font-bold text-lg transition-all transform hover:scale-105 hover:shadow-2xl">
+                    Send Message
+                    <i class="fas fa-paper-plane ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 glass border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">HISHAM<span class="text-accent">.</span></h3>
+                    <p class="text-gray-400 mb-6">Building digital experiences that blend logic with creativity.</p>
+                    <div class="flex gap-4">
+                        <a href="https://github.com/hisham2028" target="_blank" 
+                            class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-accent hover:scale-110 transition-all">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/shaikh-hisham2023260179" target="_blank" 
+                            class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-accent hover:scale-110 transition-all">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://twitter.com/yourhandle" target="_blank" 
+                            class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-accent hover:scale-110 transition-all">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4 text-lg">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-accent transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-accent transition-colors">About</a></li>
+                        <li><a href="#skills" class="text-gray-400 hover:text-accent transition-colors">Skills</a></li>
+                        <li><a href="projects.html" class="text-gray-400 hover:text-accent transition-colors">Projects</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4 text-lg">Get In Touch</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-envelope text-accent"></i>
+                            <a href="mailto:shamsuzzamanhisham@gmail.com" class="hover:text-accent transition-colors break-all">
+                                shamsuzzamanhisham@gmail.com
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-phone text-accent"></i>
+                            <span>+880 1303-605857</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-map-marker-alt text-accent"></i>
+                            <span>Comilla, Bangladesh</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-white/10 text-center text-gray-400">
+                <p>&copy; <span id="year"></span> Hisham. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
